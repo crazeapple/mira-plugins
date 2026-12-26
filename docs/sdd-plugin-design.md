@@ -146,9 +146,12 @@ sdd-kind: standalone / inline        # init 时定，不可变（默认 standalo
   - 无任务不写码——写码必须挂已定稿提案的任务
   - 开发中推翻已生效方案 → 必记 AMENDMENTS（程序：`init/references/governance-files.md`）
   - 提交前必过门禁（程序：`start/references/gate.md`，无论何时提交先读它）
+  - 治理写入即提交——standalone 治理仓一笔一个关注点（程序：`init/references/governance-files.md`）
   - 无证据不算完
   - 环境变更用户定——安装全局工具、搭建基础设施，用户决定
   - 行文说人话——不生造词、不自造缩略语，不生涩拗口；对话、文档、提交同一标准
+  - 领域词汇先统一——澄清与探索的收口处，新涌现的领域词汇（模块名、数据库表名、实体名、字段名等）一次列全中英对应、定名入词汇表（例如 docs/glossary.md）：interactive 请用户过目（改、增、前缀缩写的有无），unattended 自主定名供审改；此后同物同名
+  - 技术栈先讨论——首个提案动手前与用户把项目技术栈（语言、框架、数据库、构建工具等）定下来：选项摆开、取舍讲明，一次确立，此后不重开
 - 命名：目录 `skills/bootstrap/`，SKILL_REL = `skills/bootstrap/SKILL.md`，frontmatter `name: bootstrap`，三处一致（组装步骤 3 验证项）
 
 ### 4.2 init
@@ -173,7 +176,8 @@ sdd-kind: standalone / inline        # init 时定，不可变（默认 standalo
    → 写 .git/info/exclude：.export/（两形态都写）；.mira/sdd/（仅 standalone）；
      项目无 .git 时跳过并报告
    → standalone 另在 .mira/sdd/ 内嵌 git 仓（自有历史，可推私有远端）
-   → 回报：治理根、形态、文件出生顺序（REGISTRY 必在，其余首写出现）；声明「卸载不丢数据、不锁定格式；继续治理流程需插件在位」
+   → 回报：治理根、形态、文件出生顺序（REGISTRY 必在，其余首写出现）；声明「卸载不丢数据、不锁定格式；继续治理流程需插件在位」；
+   回显纪律（读 bootstrap 横切节逐条呈现，程序见 5.5）
 3. 模板对齐：从治理树本身提取结构，与当前模板比对——
    无差异 → schema 写为当前 sdd 版本，结束；
    有差异 → 先查治理文件无未提交改动（standalone 查内嵌仓、inline 查项目仓治理路径，干净则
@@ -199,13 +203,17 @@ references：`governance-files.md`（治理文件规则 + 看板读法；模板�
    需求/模糊落 INTENT 进澄清；插单执行纪律——绝不转向，咨询即答、余者入池一句回
 2. 澄清与成形（JOURNAL [I-XXX] 实时落盘）：边界、约束、成功标准 → 方案选项、
    选定与否决逐条留痕；INTENT 区块状态澄清中、边界结论随手更新；
-   模糊大需求停在澄清中，不强行拆分
+   模糊大需求停在澄清中，不强行拆分；
+   收口定名（新涌现领域词汇一次列全中英对应入词汇表——interactive 过目，
+   unattended 自主定名供审改；文件名从项目 docs/ 惯例，无既有时 glossary.md，
+   首建时提议 README 加一节名词解释指向它）
 3. 拆分判定：JOURNAL [I-XXX] 记拆分依据 → 建 1..n proposals/P-XXX/
    （按依赖顺序发号、生成 codename）→ REGISTRY 加行（intent 回指）+ INTENT 区块：已拆分 + P 表格；
    只拆当前看得清的交付物，其余留池等成熟
 4. 提案细化探索（按需，逐提案）：提案被推进而技术形态未清时进行——
    interactive 与用户对话收敛（选项摆开 → 选定与否决），unattended 独自收敛；
    JOURNAL [P-XXX] 实时落盘；完成 = 该提案疑虑清零；
+   收口定名同澄清收口（新词追加进词汇表）；
    未探提案停在立项，探索不批量预做
 5. 移交 sdd:spec（逐提案，携带 I-XXX）；移交前置 = 该提案已细化探索；
    探索可重入（spec 定稿检查不过 → 退回补澄清或补探索）
@@ -261,7 +269,9 @@ references：`contract.md`（验收标准表列规则、可核对性判据好/�
    unattended：流水线循环——accept 完结回此取下一个；无待实现 →
    有 INTENT/探索中 → 回 intake/spec 补一个待实现提案（池中判直做的块直接做掉完结，不经 spec）→ 继续；彻底没有 → 总回报收尾
 2. 工作区：主会话切 dev/<codename> + worktree 隔离（子 Agent 不建删分支）
-3. 派发实现（默认提案级子 Agent）：按 TASKS.md 序完成任务，任务间不停顿、无需确认——
+3. 派发实现（默认提案级子 Agent）：首个提案动手前确认技术栈
+   （仓库无既有代码/依赖清单时与用户讨论定栈一次，结果落本提案 DESIGN
+   技术决策与被否备选；已有既有栈则跳过）；按 TASKS.md 序完成任务，任务间不停顿、无需确认——
    interactive 交互点只在提案边界（启动开发=派发、回收报告后等待）；以任务为界提交
    （公开面零治理，无 footer；TASKS.md 完成列由主会话回填）；照常自检（构建/测试），
    无正式闸门；子 Agent 只产出提交，设计疑点停下上报（派发不可用 → 主会话按同一纪律直做）；
@@ -330,7 +340,7 @@ test/<codename>   从 main 拉取创建 → 合入 dev/<codename> → 验收（�
 main          合并 + bump + CHANGELOG + 发布提交 + tag（解冻）
 ```
 
-分支只在两处死亡：accept 完结清理（test+dev+worktree）、start 开发中放弃（dev）。挂起不动任何分支。分支命名一律 codename（P8 双身份）。worktree 固定在项目根 `.worktrees/`（`.git/info/exclude` 本地排除），提交与验证都在 worktree 内进行，主工作区不受扰；遇大文件下载、依赖安装等耗时操作先选省时路径——拷贝有收益的拷贝后增量补齐，增量安装本身就快的直接安装。
+分支只在两处死亡：accept 完结清理（test+dev+worktree）、start 开发中放弃（dev）。挂起不动任何分支。分支命名一律 codename（P8 双身份）。worktree 固定在项目根 `.worktrees/`（`.git/info/exclude` 本地排除），提交与验证都在 worktree 内进行，主工作区不受扰；遇大文件下载、依赖安装等耗时操作先选省时路径——拷贝有收益的拷贝后增量补齐，增量安装本身就快的直接安装；worktree 内注意 cwd 漂移——cd 之后相对路径与脚本的执行语义已变，命令执行前先确认当前目录。
 
 ### 5.2 提交纪律
 
@@ -354,6 +364,24 @@ main          合并 + bump + CHANGELOG + 发布提交 + tag（解冻）
 ### 5.4 导出物
 
 `.export/` 在项目根，`.git/info/exclude` 本地排除（两形态统一，不碰公开的 .gitignore）；环境重建时由 init 重写。
+
+### 5.5 纪律分层地图
+
+纪律按**作用时机**分两层组织，不设独立总集文件——纪律正文唯一源在各自文件，复制成总集必漂移（平行账本）：
+
+- **横切纪律**：任何阶段生效。bootstrap 整篇随 SessionStart 注入（startup / clear / compact）常驻上下文，条目清单见 §4.1。
+- **场景纪律**：特定操作时生效，住在各技能 references 的作用点，随调用加载：
+
+| 作用点 | 文件 | 内容 |
+|---|---|---|
+| 任何提交前 | `start/references/gate.md` | 提交门禁：markdownlint 机械检查 + 语感清单（含本机信息、文档条理） |
+| 受理需求文档时 | `intake/references/doc-intake.md` | 落位成文纪律：无导入叙述、无来历口吻、无外部文件引用 |
+| 建分支 / worktree 时 | `start/references/git-flow.md` | 分支拓扑、验收位协议、worktree 操作（省时路径、cwd 漂移） |
+| 派发子 Agent 时 | `start/references/dispatch.md` | 派发简报、回收核验、中断恢复 |
+
+分层即注入经济学：横切纪律每会话常驻付费，场景纪律只为生效的时刻进上下文。
+
+init 新建治理树时回显纪律——以「本插件约定的开发纪律」为标题，读 bootstrap「横切纪律」节逐条呈现：含 `sdd:` 路径的括注略去、英文文件名直接替换（AMENDMENTS→修正登记）。bootstrap 条目内嵌指针**保留不动**——规则源为 Agent 服务，用户面的清理只在呈现层做（修改不跨读者层传导）。用户由此知道插件守什么，无需在每个项目重申。
 
 ## 6. 组装与验收（kit 七步 × 每步验证）
 

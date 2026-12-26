@@ -40,6 +40,7 @@ git worktree add .worktrees/<codename> dev/<codename>
 - worktree 固定在项目根 `.worktrees/` 下（init 已写入 `.git/info/exclude`，不提交）；提交与验证都在 worktree 内进行，主工作区不受扰
 - worktree 的生死跟随分支：完结清理时一并移除（`git worktree remove`）
 - worktree 内遇大文件下载、依赖安装等耗时操作，先选省时路径：项目根已有产物且拷贝有收益的，拷贝后增量补齐（如 npm 拷 node_modules 后再跑一次安装，只补差异）；增量安装本身就快的（如 pnpm 走全局存储建链接），直接安装不拷贝
+- worktree 内注意 cwd 漂移——cd 之后相对路径与脚本的执行语义已变，命令执行前先确认当前目录
 
 ## 分支生死
 

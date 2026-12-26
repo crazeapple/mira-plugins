@@ -1,5 +1,5 @@
 ---
-schema: 1.1.1
+schema: 1.2.0
 mode: unattended
 verification: auto
 versioning: semver

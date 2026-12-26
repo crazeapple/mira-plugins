@@ -28,6 +28,7 @@ description: 当用户要在此项目建立/启用 sdd 治理（「初始化」�
 - 落 REGISTRY.md（模板 `sdd:templates/tmpl-registry.md`，规则见 `references/governance-files.md`）：配置区按确认值 + 空提案表；INTENT/JOURNAL/AMENDMENTS 不落盘——首写时按模板整建（存在 ⇔ 至少一条真实条目）
 - 写项目 `.git/info/exclude`：`.export/` 与 `.worktrees/`（两形态都写）；`.mira/sdd/`（仅 standalone）。项目尚无 `.git` 时跳过并报告一句，重跑 init 时补写
 - 回报：治理根路径、形态、文件出生顺序（REGISTRY 必在，其余首写出现）；并声明「卸载不丢数据、不锁定格式——治理树是纯 Markdown，可读、可审计、可迁移；继续治理流程需 sdd 插件在位」
+- 回显纪律：读 `sdd:skills/bootstrap/SKILL.md`「横切纪律」节，以「本插件约定的开发纪律」为标题逐条呈现；含 `sdd:` 路径的括注略去，英文文件名直接替换（AMENDMENTS→修正登记）
 
 ### 3. 模板对齐（schema 低于当前 sdd 版本）
 
